@@ -1,85 +1,56 @@
 <div align="center">
 
-<img src="assets/jarvis-icon.png" width="96" alt="Logo Jarvis : un orbe cyan" />
+<img src="assets/jarvis-icon.png" width="96" alt="Logo de Jarvis : un orbe cyan" />
 
 # Jarvis
 
-**Une fenetre, un bouton : tout l'environnement de dev Galakrond demarre.<br/>WSL, Docker, les services, les apps - Jarvis orchestre, vous regardez.**
+**Une fenêtre, un bouton : tout l'environnement de dev Galakrond démarre.<br/>WSL, Docker, les services, les applications : Jarvis orchestre, vous regardez.**
 
 [![Version](https://img.shields.io/github/v/release/Happykiller/jarvis-releases?label=version&color=45BCC2&style=flat-square)](../../releases/latest)
-[![Telechargements](https://img.shields.io/github/downloads/Happykiller/jarvis-releases/total?label=t%C3%A9l%C3%A9chargements&color=45BCC2&style=flat-square)](../../releases)
+[![Téléchargements](https://img.shields.io/github/downloads/Happykiller/jarvis-releases/total?label=t%C3%A9l%C3%A9chargements&color=45BCC2&style=flat-square)](../../releases)
 ![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011%20·%20x64-86A2D6?style=flat-square)
 ![WSL2](https://img.shields.io/badge/WSL2%20%2B%20Docker-requis-6FA98C?style=flat-square)
 
-**[⬇ &nbsp;Telecharger la derniere version](../../releases/latest)**
+**[⬇ &nbsp;Télécharger la dernière version](../../releases/latest)**
 
 </div>
 
 ## Pourquoi Jarvis
 
-Demarrer Galakrond a la main, c'est une liste de corvees dans le bon ordre :
-verifier que WSL et Docker repondent, faire un `git pull` sur huit depots, lancer
-les conteneurs par vagues (infra, puis mail, puis l'API, puis les frontends), en
-attendant que chacun soit vraiment pret - pas juste "le port ecoute". Puis ouvrir
-VS Code, MongoDB Compass et Chrome sur les bonnes URLs.
+Démarrer Galakrond à la main, c'est une liste de corvées à faire dans le bon ordre : vérifier que WSL et Docker répondent, mettre à jour huit dépôts, lancer les conteneurs par vagues en attendant que chacun soit vraiment prêt, puis ouvrir VS Code, MongoDB Compass et Chrome sur les bonnes adresses.
 
-Jarvis est une application **Windows native** ([Tauri](https://tauri.app),
-backend Rust + interface React) qui vit dans la barre des taches et fait tout ca
-depuis une seule fenetre :
+Jarvis est une application Windows native ([Tauri](https://tauri.app), Rust et React) qui vit dans la barre des tâches et fait tout cela depuis une seule fenêtre.
 
-| | |
-|---|---|
-| **Demarrage 1-clic** | toute la sequence de boot, dans l'ordre, avec les garde-fous de sante |
-| **Dashboard live** | l'etat de chaque service en carte : en ligne / hors ligne, port, latence |
-| **Orchestration visible** | un panneau de progression qui streame la sortie des commandes, ligne par ligne |
+- **Démarrage complet en un clic** : WSL et Docker vérifiés, dépôts mis à jour en parallèle, conteneurs lancés dans l'ordre, chaque phase attendant que la précédente soit saine.
+- **Un tableau de bord qui dit la vérité** : chaque service a sa carte, avec son état réel, son port et sa latence. Un clic ouvre son adresse.
+- **Redémarrage à l'unité** : relancer un seul service depuis sa carte, sans tout reprendre.
+- **Applications compagnes** : VS Code, MongoDB Compass et Chrome s'ouvrent une fois les services prêts.
+- **Discret** : fermer la fenêtre la range près de l'horloge, et Jarvis peut se lancer avec Windows.
+- **Journaux intégrés** : les 30 derniers démarrages se relisent depuis l'application.
 
-## Ce que Jarvis fait
-
-- **Demarrage complet en un clic** - preflight WSL/Docker, `git pull --ff-only`
-  parallele sur tous les depots, puis les phases Docker ordonnees (infrastructure,
-  mail, api, frontends) avec attente de sante entre les phases. Un service non
-  critique qui echoue n'abat pas le boot (demarrage degrade).
-- **Un dashboard qui dit la verite** - chaque service est une carte : etat reel
-  (sonde HTTP / conteneur / TCP), port, latence. Clic pour ouvrir son URL.
-- **Redemarrage par service** - relancer un seul conteneur depuis sa carte, sans
-  tout rebooter.
-- **Lancement des apps compagnes** - VS Code (sur le dossier WSL distant), MongoDB
-  Compass et Chrome (profil + onglets des services), une fois les services prets.
-- **Barre des taches** - fermeture = reduction dans le tray, instance unique, et
-  une bascule **"Lancer au demarrage"**.
-- **Journaux integres** - chaque boot / redemarrage est enregistre et relisible
-  depuis l'application (30 derniers, horodates).
+Un service non critique qui échoue n'arrête pas le reste : le démarrage continue, en mode dégradé. Et la sortie des commandes défile en direct, ligne par ligne.
 
 ## Installer
 
-👉 **[Telecharger la derniere version](../../releases/latest)** - deux fichiers y
-sont joints :
+👉 **[Télécharger la dernière version](../../releases/latest)**. Deux fichiers y sont joints :
 
 | Fichier | Pour qui |
 |---|---|
-| `Jarvis-<version>-x64-setup.exe` | **le plus simple** - double-clic, aucun droit d'administrateur, raccourci au menu Demarrer, desinstallation propre |
+| `Jarvis-<version>-x64-setup.exe` | **le plus simple** : double-clic, aucun droit d'administrateur, raccourci au menu Démarrer, désinstallation propre |
 | `Jarvis-<version>-x64.msi` | pour les environnements qui imposent le format `.msi` |
 
-**Windows affichera "Windows a protege votre ordinateur"** : le paquet n'est pas
-signe - ce n'est pas une menace detectee, c'est l'absence de signature.
+> ⚠️ **Windows affichera « Windows a protégé votre ordinateur »** : le paquet n'est pas signé. Ce n'est pas une menace détectée, c'est l'absence de signature.
 
-Plutot que de cliquer *Executer quand meme* sans rien verifier, deux gestes dans
-PowerShell, une fois pour toutes : `Get-FileHash` pour comparer l'empreinte a
-celle publiee dans la release, puis `Unblock-File` pour retirer le marquage
-"telecharge depuis Internet". L'avertissement ne revient plus pour ce fichier. Les
-commandes exactes et les empreintes de la version sont **en bas de la page de la
-release**.
+Plutôt que de cliquer *Exécuter quand même* sans rien vérifier, deux gestes dans PowerShell, une fois pour toutes : `Get-FileHash` pour comparer l'empreinte à celle publiée dans la release, puis `Unblock-File` pour retirer le marquage « téléchargé depuis Internet ». L'avertissement ne revient plus pour ce fichier. Les commandes exactes et les empreintes sont **en bas de la page de la release**.
 
-### Prerequis
+### Prérequis
 
 Deux choses qu'aucun paquet ne peut embarquer :
 
-- **WSL2**, avec la distribution `Debian`, **Docker** (backend WSL2) et le depot
-  **Galakrond** a `/home/admin/galakrond` ;
-- le **runtime WebView2** - deja present sur un Windows 11 a jour.
+- **WSL2**, avec la distribution `Debian`, **Docker** (moteur WSL2) et le dépôt **Galakrond** dans `/home/admin/galakrond` ;
+- le **composant WebView2**, déjà présent sur un Windows 11 à jour.
 
-Pour les lanceurs : Windows Terminal, `code` sur le PATH, Google Chrome, MongoDB
-Compass. Windows 10 (2004+) ou 11, 64 bits.
+Pour les lanceurs : Windows Terminal, `code` dans le PATH, Google Chrome et MongoDB Compass. Windows 10 (2004 ou plus récent) ou 11, 64 bits.
 
 ---
 
@@ -87,7 +58,7 @@ Compass. Windows 10 (2004+) ou 11, 64 bits.
 
 <img src="assets/jarvis-icon.png" width="28" alt="" />
 
-Ce depot ne contient que les binaires et leurs notes de version.<br/>
+Ce dépôt ne contient que les binaires et leurs notes de version.<br/>
 Les sources vivent dans **[Happykiller/jarvis](https://github.com/Happykiller/jarvis)**.
 
 </div>
